@@ -872,7 +872,7 @@ input:checked+.slider::before {
 }
 
 .status-todo {
-  color: #CBD5E0;
+  color: #2D3748;
 }
 
 /* ==========================================================================
@@ -1151,4 +1151,114 @@ body.dark-theme .modal-cute-container span[style*="color: var(--color-danger)"] 
 body.dark-theme .user-avatar-badge {
   background-color: var(--color-primary);
   border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ==========================================================================
+   FIX: CONTRASTE DE SUPERFÍCIES CLARAS NO TEMA ESCURO
+   Cards e seções pastéis continuam claros no modo escuro,
+   então o texto dentro deles precisa continuar escuro.
+   ========================================================================== */
+body.dark-theme .meow-card,
+body.dark-theme .task-item-card,
+body.dark-theme .category-item-card,
+body.dark-theme .task-section-box,
+body.dark-theme .subtask-item-row,
+body.dark-theme .subtask-row {
+  color: #2D3748;
+}
+
+/* Vence o "body.dark-theme p { ... !important }" global */
+body.dark-theme .meow-card p,
+body.dark-theme .task-section-box p,
+body.dark-theme .task-section-box .text-muted {
+  color: #718096 !important;
+}
+
+/* ==========================================================================
+   FIX: CONTRASTE DE SUPERFÍCIES CLARAS NO TEMA ESCURO
+   ========================================================================== */
+body.dark-theme .meow-card,
+body.dark-theme .task-item-card,
+body.dark-theme .category-item-card,
+body.dark-theme .task-section-box,
+body.dark-theme .subtask-item-row,
+body.dark-theme .subtask-row {
+  color: #2D3748 !important;
+}
+
+/* Garante que categoria, rodapé, títulos e ícones internos do card fiquem escuros */
+body.dark-theme .meow-card-title,
+body.dark-theme .meow-card-category,
+body.dark-theme .meow-card-footer,
+body.dark-theme .meow-card-footer span,
+body.dark-theme .task-item-title,
+body.dark-theme .category-item-name,
+body.dark-theme .card-trash-btn {
+  color: #2D3748 !important;
+}
+
+body.dark-theme .meow-card-category,
+body.dark-theme .meow-card-footer,
+body.dark-theme .meow-card p,
+body.dark-theme .task-section-box p,
+body.dark-theme .task-section-box .text-muted {
+  color: #4A5568 !important;
+}
+
+body.dark-theme .card-trash-btn:hover {
+  color: #E53E3E !important;
+}
+
+/* ==========================================================================
+   BOTÃO X (FECHAR) E CABEÇALHO DOS MODAIS (.meow-modal-header / .meow-modal-close)
+   ========================================================================== */
+.meow-modal {
+  position: relative;
+}
+
+.meow-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  width: 100%;
+}
+
+.meow-modal-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.meow-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-main, #2D3748);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.meow-modal-close:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+body.dark-theme .meow-modal-close {
+  color: #EDF2F7;
+}
+
+body.dark-theme .meow-modal-close:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
 }
